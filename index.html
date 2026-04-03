@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanichiyam Water Treatment System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --water-deep: #0a2540;
+    --water-mid: #1a4a6e;
+    --water-light: #2d7db3;
+    --water-pale: #a8d8ea;
+    --sand: #c8a96e;
+    --sand-light: #e8d5b0;
+    --green-bio: #3a7d44;
+    --green-light: #7dbb8a;
+    --chlorine: #e8b84b;
+    --stone: #8a9ba8;
+    --white: #f4f1ec;
+    --text-dark: #0d1f2d;
+    --text-mid: #2c4a5e;
+    --accent-orange: #d46b38;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--water-deep);
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(45,125,179,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(58,125,68,0.10) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .header-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--water-pale);
+    opacity: 0.7;
+    margin-bottom: 14px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .header h1 span {
+    color: var(--water-pale);
+  }
+
+  .header-sub {
+    font-size: 1rem;
+    color: rgba(244,241,236,0.65);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Summary bar */
+  .summary-bar {
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(168,216,234,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 70px;
+  }
+
+  .summary-item {
+    flex: 1;
+    padding: 20px 24px;
+    border-right: 1px solid rgba(168,216,234,0.15);
+    background: rgba(26,74,110,0.3);
+  }
+
+  .summary-item:last-child { border-right: none; }
+
+  .summary-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--water-pale);
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  .summary-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .summary-value.highlight { color: var(--chlorine); }
+
+  /* Flow section */
+  .flow-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--water-pale);
+    opacity: 0.6;
+    margin-bottom: 32px;
+    padding-left: 4px;
+  }
+
+  /* Step cards */
+  .steps-container {
+    position: relative;
+  }
+
+  .steps-container::before {
+    content: '';
+    position: absolute;
+    left: 44px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom,
+      var(--water-light) 0%,
+      var(--green-light) 50%,
+      var(--chlorine) 85%,
+      var(--water-pale) 100%);
+    opacity: 0.4;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    margin-bottom: 20px;
+    animation: fadeSlideIn 0.6s ease both;
+  }
+
+  .step:nth-child(1) { animation-delay: 0.05s; }
+  .step:nth-child(2) { animation-delay: 0.12s; }
+  .step:nth-child(3) { animation-delay: 0.19s; }
+  .step:nth-child(4) { animation-delay: 0.26s; }
+  .step:nth-child(5) { animation-delay: 0.33s; }
+  .step:nth-child(6) { animation-delay: 0.40s; }
+  .step:nth-child(7) { animation-delay: 0.47s; }
+  .step:nth-child(8) { animation-delay: 0.54s; }
+  .step:nth-child(9) { animation-delay: 0.61s; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-icon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    border: 2px solid transparent;
+    transition: transform 0.3s ease;
+  }
+
+  .step:hover .step-icon { transform: scale(1.08); }
+
+  .step-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    opacity: 0.45;
+    color: var(--water-pale);
+  }
+
+  /* Color themes per step */
+  .theme-source   .step-icon { background: rgba(45,125,179,0.25); border-color: var(--water-light); }
+  .theme-pump     .step-icon { background: rgba(212,107,56,0.2);  border-color: var(--accent-orange); }
+  .theme-screen   .step-icon { background: rgba(138,155,168,0.2); border-color: var(--stone); }
+  .theme-sediment .step-icon { background: rgba(200,169,110,0.2); border-color: var(--sand); }
+  .theme-aerate   .step-icon { background: rgba(168,216,234,0.2); border-color: var(--water-pale); }
+  .theme-bio      .step-icon { background: rgba(58,125,68,0.25);  border-color: var(--green-bio); }
+  .theme-chlorine .step-icon { background: rgba(232,184,75,0.2);  border-color: var(--chlorine); }
+  .theme-mineral  .step-icon { background: rgba(200,169,110,0.15);border-color: var(--sand); }
+  .theme-store    .step-icon { background: rgba(26,74,110,0.4);   border-color: var(--water-mid); }
+
+  /* Card body */
+  .step-card {
+    background: rgba(26,74,110,0.22);
+    border: 1px solid rgba(168,216,234,0.12);
+    border-radius: 14px;
+    padding: 22px 28px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+  }
+
+  .step:hover .step-card {
+    background: rgba(26,74,110,0.38);
+    border-color: rgba(168,216,234,0.28);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .step-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .badge-passive  { background: rgba(58,125,68,0.3);  color: var(--green-light); border: 1px solid rgba(58,125,68,0.4); }
+  .badge-minimal  { background: rgba(212,107,56,0.2); color: #e8a070;            border: 1px solid rgba(212,107,56,0.4); }
+  .badge-weekly   { background: rgba(232,184,75,0.2); color: var(--chlorine);    border: 1px solid rgba(232,184,75,0.4); }
+  .badge-seasonal { background: rgba(138,155,168,0.2);color: #c0cdd4;            border: 1px solid rgba(138,155,168,0.4); }
+  .badge-annual   { background: rgba(200,169,110,0.15);color: var(--sand-light); border: 1px solid rgba(200,169,110,0.3); }
+
+  .step-brief {
+    font-size: 0.97rem;
+    color: rgba(244,241,236,0.8);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  /* Detail box */
+  .step-detail {
+    background: rgba(10,37,64,0.5);
+    border-left: 3px solid;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-top: 4px;
+  }
+
+  .theme-source   .step-detail { border-color: var(--water-light); }
+  .theme-pump     .step-detail { border-color: var(--accent-orange); }
+  .theme-screen   .step-detail { border-color: var(--stone); }
+  .theme-sediment .step-detail { border-color: var(--sand); }
+  .theme-aerate   .step-detail { border-color: var(--water-pale); }
+  .theme-bio      .step-detail { border-color: var(--green-bio); }
+  .theme-chlorine .step-detail { border-color: var(--chlorine); }
+  .theme-mineral  .step-detail { border-color: var(--sand); }
+  .theme-store    .step-detail { border-color: var(--water-mid); }
+
+  .step-detail p {
+    font-size: 0.875rem;
+    color: rgba(244,241,236,0.62);
+    line-height: 1.7;
+  }
+
+  .step-detail strong {
+    color: rgba(244,241,236,0.9);
+    font-weight: 600;
+  }
+
+  /* Tags row */
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    padding: 4px 11px;
+    border-radius: 6px;
+    background: rgba(168,216,234,0.08);
+    border: 1px solid rgba(168,216,234,0.15);
+    color: rgba(168,216,234,0.7);
+    letter-spacing: 0.04em;
+  }
+
+  /* Arrow connector */
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    padding-left: 44px;
+    margin: -4px 0;
+    opacity: 0.35;
+    color: var(--water-pale);
+    font-size: 1.1rem;
+  }
+
+  /* Labour Summary */
+  .labour-section {
+    margin-top: 70px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .section-sub {
+    font-size: 0.9rem;
+    color: rgba(244,241,236,0.5);
+    margin-bottom: 32px;
+  }
+
+  .labour-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .labour-card {
+    background: rgba(26,74,110,0.22);
+    border: 1px solid rgba(168,216,234,0.12);
+    border-radius: 12px;
+    padding: 20px 22px;
+    text-align: center;
+    transition: transform 0.25s ease;
+  }
+
+  .labour-card:hover { transform: translateY(-3px); }
+
+  .labour-icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+  .labour-freq {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--water-pale);
+    opacity: 0.55;
+    margin-bottom: 6px;
+  }
+
+  .labour-task {
+    font-size: 0.9rem;
+    color: rgba(244,241,236,0.85);
+    line-height: 1.55;
+  }
+
+  .labour-time {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--chlorine);
+    background: rgba(232,184,75,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(232,184,75,0.25);
+  }
+
+  /* Cost strip */
+  .cost-strip {
+    margin-top: 50px;
+    border: 1px solid rgba(232,184,75,0.25);
+    border-radius: 12px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    background: rgba(232,184,75,0.04);
+    flex-wrap: wrap;
+  }
+
+  .cost-item { text-align: center; }
+
+  .cost-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(232,184,75,0.6);
+    margin-bottom: 6px;
+  }
+
+  .cost-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--chlorine);
+  }
+
+  .cost-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(232,184,75,0.2);
+  }
+
+  .cost-note {
+    font-size: 0.85rem;
+    color: rgba(244,241,236,0.5);
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 70px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(244,241,236,0.25);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 640px) {
+    .step { grid-template-columns: 70px 1fr; gap: 14px; }
+    .steps-container::before { left: 34px; }
+    .flow-arrow { padding-left: 34px; }
+    .summary-bar { flex-direction: column; }
+    .summary-item { border-right: none; border-bottom: 1px solid rgba(168,216,234,0.15); }
+    .cost-divider { display: none; }
+    .cost-strip { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-eyebrow">Thanichiyam Village · Ramanathapuram District</div>
+    <h1>Gravity-Fed Slow Sand Filter<br><span>Water Treatment System</span></h1>
+    <p class="header-sub">A passive, low-labour community water solution designed for seasonal rain conditions, managed entirely by SHG women with minimal daily effort.</p>
+  </header>
+
+  <!-- Summary bar -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <div class="summary-label">System Type</div>
+      <div class="summary-value">Gravity-Fed Hybrid</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Setup Cost</div>
+      <div class="summary-value highlight">₹75,000–1,00,000</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Yearly Running</div>
+      <div class="summary-value highlight">₹800–1,500</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Daily Labour</div>
+      <div class="summary-value">10–15 min only</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Targets Removed</div>
+      <div class="summary-value">Ammonia · Bacteria · Turbidity</div>
+    </div>
+  </div>
+
+  <!-- Flow steps -->
+  <div class="flow-title">Process Flow — Step by Step</div>
+
+  <div class="steps-container">
+
+    <!-- Step 1 -->
+    <div class="step theme-source">
+      <div class="step-icon-wrap">
+        <div class="step-icon">💧</div>
+        <span class="step-num">01</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Dual Water Source</span>
+          <span class="step-badge badge-seasonal">Seasonal Switch</span>
+        </div>
+        <p class="step-brief">Water is drawn from the <strong>Oorani Pond</strong> during and after the rainy season, and switched to the <strong>small well</strong> as a dry-season backup. Source switching is done only once every few weeks or months using a simple valve or separate inlet pipes.</p>
+        <div class="step-detail">
+          <p><strong>Why two sources?</strong> Seasonal availability in Ramanathapuram means no single source is reliable year-round. Both sources share similar TDS and ammonia characteristics (~1.13 mg/L), so the treatment process does not change when switching. No complex adjustment is needed.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">Oorani Pond</span>
+          <span class="tag">Dug Well</span>
+          <span class="tag">Single valve switch</span>
+          <span class="tag">No daily adjustment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 2 -->
+    <div class="step theme-pump">
+      <div class="step-icon-wrap">
+        <div class="step-icon">🖐️</div>
+        <span class="step-num">02</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Single Daily Lift (Pump)</span>
+          <span class="step-badge badge-minimal">Only Daily Task</span>
+        </div>
+        <p class="step-brief">A <strong>treadle pump or hand pump</strong> is operated once a day — or once every two days in larger batches — to fill an elevated header tank. This is the only regular manual task in the entire system. After pumping, everything flows by gravity automatically.</p>
+        <div class="step-detail">
+          <p><strong>Rotation:</strong> 1–2 women from the SHG take turns on a daily roster. The task takes 10–15 minutes and requires no skill beyond basic pumping. <strong>Future upgrade:</strong> A small solar-powered pump can replace this entirely for zero daily effort at higher initial cost.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">Treadle or hand pump</span>
+          <span class="tag">Elevated header tank</span>
+          <span class="tag">10–15 min/day</span>
+          <span class="tag">Shared by rotation</span>
+          <span class="tag">Solar upgrade possible</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 3 -->
+    <div class="step theme-screen">
+      <div class="step-icon-wrap">
+        <div class="step-icon">🪢</div>
+        <span class="step-num">03</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Coarse Mesh Screen</span>
+          <span class="step-badge badge-seasonal">Clean Every 10–15 Days</span>
+        </div>
+        <p class="step-brief">A fixed mesh screen at the tank inlet catches large debris — leaves, insects, grass, and coarse particles. Water flow partially cleans it automatically. Manual rinsing is needed only when visibly dirty, typically every 10–15 days and takes about 2 minutes.</p>
+        <div class="step-detail">
+          <p><strong>Materials:</strong> Stainless steel mesh or fine plastic mesh fitted over the inlet pipe. Inexpensive and long-lasting. Protects downstream components (especially the sand filter) from clogging prematurely, extending cleaning intervals significantly.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">SS or plastic mesh</span>
+          <span class="tag">Removes leaves & debris</span>
+          <span class="tag">2 min cleaning</span>
+          <span class="tag">Self-partial cleaning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 4 -->
+    <div class="step theme-sediment">
+      <div class="step-icon-wrap">
+        <div class="step-icon">🏺</div>
+        <span class="step-num">04</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Sedimentation Tank</span>
+          <span class="step-badge badge-passive">Fully Passive</span>
+        </div>
+        <p class="step-brief">Water rests in a settling tank for <strong>1–2 days</strong>, allowing mud, fine clay, and suspended solids to settle to the bottom by gravity alone. No chemicals, no energy, no daily work required. This dramatically reduces the load on the sand filter downstream.</p>
+        <div class="step-detail">
+          <p><strong>Construction:</strong> A simple brick-and-cement tank sized to hold 1–2 days of village water demand. The outlet pipe is positioned above the settled sludge layer. Desludging (draining the bottom layer) is done periodically — roughly once a month with a drain valve, taking 5 minutes.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">Brick & cement tank</span>
+          <span class="tag">1–2 day retention</span>
+          <span class="tag">Zero daily work</span>
+          <span class="tag">Monthly drain: 5 min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 5 -->
+    <div class="step theme-aerate">
+      <div class="step-icon-wrap">
+        <div class="step-icon">🌊</div>
+        <span class="step-num">05</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Cascade Aeration</span>
+          <span class="step-badge badge-passive">Zero Daily Work</span>
+        </div>
+        <p class="step-brief">Water cascades down a simple series of <strong>stone or PVC steps</strong> as it flows out of the sedimentation tank. This natural tumbling action <strong>adds oxygen</strong> into the water, which is critical for the biological filter to efficiently break down ammonia in the next stage.</p>
+        <div class="step-detail">
+          <p><strong>How it works:</strong> Ammonia oxidation by bacteria (nitrification) in the bio-sand filter requires dissolved oxygen. Pre-aerating the water increases oxygen from near-zero (in still pond/well water) to 6–8 mg/L, making the biological layer far more effective. No pumps or electricity needed — gravity does all the work.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">Stone or PVC steps</span>
+          <span class="tag">Gravity-powered</span>
+          <span class="tag">Raises dissolved O₂</span>
+          <span class="tag">Aids ammonia removal</span>
+          <span class="tag">No maintenance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 6 -->
+    <div class="step theme-bio">
+      <div class="step-icon-wrap">
+        <div class="step-icon">🌿</div>
+        <span class="step-num">06</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Large Slow Sand / Bio-Sand Filter</span>
+          <span class="step-badge badge-seasonal">Scrape Every 3–12 Months</span>
+        </div>
+        <p class="step-brief">The <strong>heart of the system</strong>. Water flows very slowly through a deep bed of clean river sand and gravel. A living biological layer (schmutzdecke) that forms at the top removes ammonia, pathogens, turbidity, and organics naturally — no chemicals, no electricity, no daily interaction.</p>
+        <div class="step-detail">
+          <p><strong>Key design choices for low maintenance:</strong> The tank is built <strong>larger than minimum</strong> and the flow rate is kept <strong>lower than standard</strong>. This means the bio-layer works more efficiently and the sand clogs more slowly. In Indian rural pond sand filters with good pre-sedimentation, cleaning is needed <strong>only every 3–12 months</strong>. Cleaning = scraping top 1–2 cm of sand (20–30 min by 2 women). <strong>Construction:</strong> Local bricks + cement lining + river sand (0.15–0.35 mm) + gravel layers. Affordable and fully locally buildable.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">River sand + gravel</span>
+          <span class="tag">Biological schmutzdecke</span>
+          <span class="tag">Removes ammonia (1.13 mg/L)</span>
+          <span class="tag">Removes pathogens</span>
+          <span class="tag">Local brick construction</span>
+          <span class="tag">3–12 month cleaning cycle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 7 -->
+    <div class="step theme-chlorine">
+      <div class="step-icon-wrap">
+        <div class="step-icon">⚗️</div>
+        <span class="step-num">07</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Low-Dose Chlorine Residual</span>
+          <span class="step-badge badge-weekly">Weekly · 5 Minutes</span>
+        </div>
+        <p class="step-brief">A small, measured amount of <strong>bleaching powder</strong> is added to the storage tank once a week (or every 10 days), maintaining a residual of 1–2 mg/L chlorine. This provides ongoing protection against recontamination during storage and distribution — without any daily effort.</p>
+        <div class="step-detail">
+          <p><strong>Why not SODIS?</strong> SODIS requires filling and placing bottles daily, which is labour-intensive over many months. A weekly chlorine dose achieves continuous protection with a fraction of the effort. <strong>Cost:</strong> Bleaching powder costs ₹800–1,500 per year for a village-scale system. Dosing is done with a simple calibrated scoop — no special equipment needed.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">Bleaching powder</span>
+          <span class="tag">1–2 mg/L residual</span>
+          <span class="tag">Weekly dosing only</span>
+          <span class="tag">₹800–1,500/year</span>
+          <span class="tag">Replaces daily SODIS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 8 -->
+    <div class="step theme-mineral">
+      <div class="step-icon-wrap">
+        <div class="step-icon">🪨</div>
+        <span class="step-num">08</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Passive Remineralization</span>
+          <span class="step-badge badge-annual">Top-Up Once a Year</span>
+        </div>
+        <p class="step-brief">A fixed bed of <strong>crushed local limestone, calcite stones, or seashells</strong> (abundant in coastal Ramanathapuram) is placed in the water path. As treated water flows over these stones, it naturally picks up calcium and bicarbonate, improving taste and adding essential minerals. Zero daily work — top up annually.</p>
+        <div class="step-detail">
+          <p><strong>Why it matters:</strong> Slow sand filtered water can be slightly acidic and flat-tasting. Remineralization raises the pH to a healthy 7.0–7.5, improves palatability (encouraging community adoption), and adds trace minerals. Calcite or oyster shells from the local coast are free or nearly free. The bed lasts many months before needing a top-up of fresh stones.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">Crushed limestone / calcite</span>
+          <span class="tag">Coastal seashells</span>
+          <span class="tag">Raises pH to 7.0–7.5</span>
+          <span class="tag">Improves taste</span>
+          <span class="tag">Locally free material</span>
+          <span class="tag">Annual top-up only</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">↓</div>
+
+    <!-- Step 9 -->
+    <div class="step theme-store">
+      <div class="step-icon-wrap">
+        <div class="step-icon">🏛️</div>
+        <span class="step-num">09</span>
+      </div>
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-title">Covered Storage & Community Taps</span>
+          <span class="step-badge badge-passive">Gravity Distribution</span>
+        </div>
+        <p class="step-brief">Fully treated water is stored in a large, <strong>covered final storage tank</strong>, sized to bridge long dry months. Distribution to community tap points happens by gravity — no pumps, no electricity. The chlorine residual protects water quality throughout storage and up to the point of use.</p>
+        <div class="step-detail">
+          <p><strong>Design considerations:</strong> The tank must be <strong>fully covered</strong> to prevent algae growth, sunlight-driven degradation of chlorine, and recontamination by birds or insects. Overflow and overflow management should be included. Community tap points are positioned at accessible locations for all households. The chlorine residual maintained from Step 7 continues protecting distributed water.</p>
+        </div>
+        <div class="step-tags">
+          <span class="tag">Covered storage tank</span>
+          <span class="tag">Sized for dry season</span>
+          <span class="tag">Gravity-fed taps</span>
+          <span class="tag">Zero electricity for distribution</span>
+          <span class="tag">Chlorine residual protection</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- end steps -->
+
+  <!-- Labour Summary -->
+  <div class="labour-section">
+    <div class="section-heading">Labour at a Glance</div>
+    <p class="section-sub">Total community effort — honest and minimal</p>
+    <div class="labour-grid">
+      <div class="labour-card">
+        <div class="labour-icon">⏰</div>
+        <div class="labour-freq">Daily</div>
+        <div class="labour-task">Pump water into header tank (shared by rotation)</div>
+        <div class="labour-time">10–15 min</div>
+      </div>
+      <div class="labour-card">
+        <div class="labour-icon">🧪</div>
+        <div class="labour-freq">Weekly</div>
+        <div class="labour-task">Add measured bleaching powder dose to storage tank</div>
+        <div class="labour-time">5 min</div>
+      </div>
+      <div class="labour-card">
+        <div class="labour-icon">🔍</div>
+        <div class="labour-freq">Every 10–15 Days</div>
+        <div class="labour-task">Rinse inlet mesh screen if visibly dirty</div>
+        <div class="labour-time">2 min</div>
+      </div>
+      <div class="labour-card">
+        <div class="labour-icon">🪣</div>
+        <div class="labour-freq">Monthly</div>
+        <div class="labour-task">Drain bottom sludge from sedimentation tank</div>
+        <div class="labour-time">5 min</div>
+      </div>
+      <div class="labour-card">
+        <div class="labour-icon">🌿</div>
+        <div class="labour-freq">Every 3–12 Months</div>
+        <div class="labour-task">Scrape top 1–2 cm of bio-sand filter surface</div>
+        <div class="labour-time">20–30 min (2 women)</div>
+      </div>
+      <div class="labour-card">
+        <div class="labour-icon">🪨</div>
+        <div class="labour-freq">Yearly</div>
+        <div class="labour-task">Top up calcite stones + community pond desilting</div>
+        <div class="labour-time">10 min + 1 group day</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cost strip -->
+  <div class="cost-strip">
+    <div class="cost-item">
+      <div class="cost-label">Initial Setup Cost</div>
+      <div class="cost-amount">₹75,000–1,00,000</div>
+    </div>
+    <div class="cost-divider"></div>
+    <div class="cost-item">
+      <div class="cost-label">Annual Running Cost</div>
+      <div class="cost-amount">₹800–1,500</div>
+    </div>
+    <div class="cost-divider"></div>
+    <div class="cost-note">Costs mainly cover bio-sand tank, elevated header tank, hand pump, storage tank, and basic piping. Running costs are almost entirely bleaching powder. All construction uses local brick, river sand, and locally available materials.</div>
+  </div>
+
+  <div class="footer">
+    Thanichiyam Community Water Project · Gravity-Fed Slow Sand Filter System · Fifth Approach
+  </div>
+
+</div>
+</body>
+</html>
